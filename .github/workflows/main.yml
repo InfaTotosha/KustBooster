@@ -1,50 +1,39 @@
 name: Build KustBooster EXE
 
-"on":
+on:
 workflow_dispatch:
+push:
+branches:
+- main
 
 jobs:
 build:
 runs-on: windows-latest
+
 steps:
-steps:
-    - name: Checkout
-      uses: actions/checkout@v4
-    - name: Setup Python
-      uses: actions/setup-python@v5
-      with:
-        python-version: "3.11"
-      - name: Install requirements
+  - name: Checkout
+    uses: actions/checkout@v4
+
+  - name: Setup Python
+    uses: actions/setup-python@v5
+    with:
+      python-version: "3.11"
+
+  - name: Install dependencies
     working-directory: app
     run: |
       python -m pip install --upgrade pip
       python -m pip install -r requirements.txt
       python -m pip install pyinstaller
 
-  - name: Prepare icon
-    working-directory: app
-    run: python make_icon.py
-
   - name: Build EXE
     working-directory: app
-    run: >
-      python -m PyInstaller
-      --noconfirm
-      --onefile
-      --windowed
-      --name KustBooster
-      --icon icon.ico
-      --add-data "logo.png;."
-      --add-data "icon.ico;."
-      --hidden-import core
-      --hidden-import auth
-      --hidden-import i18n
-      --hidden-import widgets
-      kustbooster.py
+    run: |
+      python -m PyInstaller --noconfirm --clean --onefile --windowed --name KustBooster --icon icon.ico --collect-all customtkinter kustbooster.py
 
   - name: Upload EXE
     uses: actions/upload-artifact@v4
     with:
-      name: KustBooster-Windows
+      name: KustBooster-EXE
       path: app/dist/KustBooster.exe
-114:23
+      if-no-files-found: error
