@@ -13,8 +13,7 @@ steps:
 uses: actions/setup-python@v5
 with:
 python-version: "3.11"
-      
-   - name: Install requirements
+      - name: Install requirements
     working-directory: app
     run: |
       python -m pip install --upgrade pip
