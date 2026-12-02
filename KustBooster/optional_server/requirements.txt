@@ -1,0 +1,4 @@
+fastapi
+uvicorn
+argon2-cffi
+email-validator
