@@ -9,7 +9,6 @@ runs-on: windows-latest
 steps:
 - name: Checkout
 uses: actions/checkout@v4
-
   - name: Setup Python
     uses: actions/setup-python@v5
     with:
@@ -35,4 +34,3 @@ uses: actions/checkout@v4
     with:
       name: KustBooster-Windows
       path: app/dist/KustBooster.exe
-
