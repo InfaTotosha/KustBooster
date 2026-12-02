@@ -1,0 +1,43 @@
+name: Build KustBooster EXE
+
+on:
+workflow_dispatch:
+
+jobs:
+build:
+runs-on: windows-latest
+steps:
+- uses: actions/checkout@v4
+
+
+  - uses: actions/setup-python@v5
+    with:
+      python-version: "3.11"
+
+  - name: Install requirements
+    working-directory: app
+    run: |
+      python -m pip install --upgrade pip
+      python -m pip install -r requirements.txt
+
+  - name: Prepare icon
+    working-directory: app
+    run: python make_icon.py
+
+  - name: Build EXE
+    working-directory: app
+    shell: cmd
+    run: >
+      python -m PyInstaller --noconfirm --onefile --noconsole
+      --name KustBooster --icon icon.ico
+      --add-data "logo.png;."
+      --add-data "icon.ico;."
+      --collect-all customtkinter
+      --collect-all pycaw
+      --hidden-import win32timezone
+      kustbooster.py
+
+  - uses: actions/upload-artifact@v4
+    with:
+      name: KustBooster-Windows
+      path: app/dist/KustBooster.exe
